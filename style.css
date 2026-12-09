@@ -1,0 +1,202 @@
+/* PERSONALIZE AS CORES DA SUA MARCA AQUI*/
+:root {
+    --cor-principal: #000; /*Azul padrão (troque pelo código da cor da sua logo)*/
+    --cor-principal-hover: #0369a1;
+    --cor-fundo-destaque: #f0f9ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+header {
+    background-color: var(--cor-principal);
+    color: white;
+    text-align: center;
+    padding: 1.8rem 1rem;
+}
+
+header h1 {
+    color: goldenrod;
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+main {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.calculadora {
+    background: white;
+    padding: 1.8rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.calculadora h2 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    color: var(--cor-principal);
+}
+
+.divisor {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 1.5rem 0;
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.linha-dupla, .linha-tripla {
+    display: flex;
+    gap: 1rem;
+}
+
+.linha-dupla, .campo {
+    flex: 1;
+}
+
+.linha-tripla, .campo:first-child {
+    flex: 0.6; /*Campo de quantidade menor*/
+}
+
+.linha-tripla, .campo {
+    flex: 1;
+}
+
+@media (max-width: 480px) {
+    .linha-dupla, .linha-tripla {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+button {
+    width: 100%;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-adicionar {
+    background-color: var(--cor-principal);
+    color: white;
+    margin-top: 0.4rem;
+}
+
+.btn-adicionar:hover {
+    background-color: var(--cor-principal-hover);
+}
+
+.oculto {
+    display: none;
+}
+
+.lista-itens {
+    list-style: none;
+    margin-bottom: 1.2rem;
+}
+
+.item-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 0.9rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.item-info strong {
+    display: block;
+    color: #0f172a;
+    font-size: 0.95rem;
+}
+
+.item-info span {
+    display: block;
+    color: #475569;
+    font-size: 0.85rem;
+}
+
+.item-preco {
+    font-weight: bold;
+    color: var(--cor-principal);
+    margin-top: 0.25rem;
+}
+
+.btn-remover {
+    width: auto;
+    background-color: #ef4444;
+    color: white;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+}
+
+.btn-remover:hover {
+    background-color: #dc2626;
+}
+
+.resumo-total {
+    text-align: center;
+    background-color: var(--cor-fundo-destaque);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.2rem;
+}
+
+.valor-destaque {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: var(--cor-principal);
+}
+
+.resumo-total small {
+    display: block;
+    color: #64748b;
+    margin-top: 0.3rem;
+}
+
+.btn-whatsapp {
+    background-color: #25d366;
+    color: white;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+}

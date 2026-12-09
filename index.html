@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MGN Vidros - Orçamento Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>MGN VIDROS</h1>
+    <p>Calcule seu orçamento online e envie direto pelo WhatsApp</p>
+</header>
+
+<main>
+<section class="calculadora">
+
+    <h2>1. Seus Dados</h2>
+
+    <div class="linha-dupla">
+        <div class="campo">
+            <label for="cliente-nome">Seu Nome:</label>
+            <input type="text" id="cliente-nome"
+                   placeholder="Ex: João Silva" required>
+        </div>
+
+        <div class="campo">
+            <label for="cliente-bairro">Bairro / Cidade:</label>
+            <input type="text" id="cliente-bairro"
+                   placeholder="Ex: Centro" required>
+        </div>
+    </div>
+
+    <hr class="divisor">
+
+    <h2>2. Adicionar Item ao Orçamento</h2>
+
+    <form id="form-item">
+
+        <div class="campo">
+            <label for="produto">Tipo de Serviço / Vidro:</label>
+
+            <select id="produto" required>
+                <option value="300" data-nome="Box Padrão ( Altura: 1.90m e Temperado 8mm)">
+                    Box Padrão ( Altura: 1.90m Temperado 8mm) - R$300,00/m²
+                </option>
+
+                <option value="380" data-nome="Box Engenharia (Temperado 8mm)">
+                    Box Engenharia (Temperado 8mm) - R$380,00/m²
+                </option>
+
+                <option value="500" data-nome="Janela de Correr (Temperado 8mm)">
+                    Janela de Correr (Temperado 8mm) - R$500,00/m²
+                </option>
+
+                <option value="1000" data-nome="Porta de Vidro (Temperado 8mm)">
+                    Porta de Vidro (Temperado 8mm) - R$1.000,00/m²
+                </option>
+
+                <option value="1110" data-nome="Porta de Vidro (Temperado 10mm)">
+                    Porta de Vidro (Temperado 10mm) - R$1.110,00/m²
+                </option>
+
+                <option value="380" data-nome="Espelho Lapidado 4mm">
+                    Espelho Lapidado - R$380,00/m²
+                </option>
+
+                <option value="400" data-nome="Espelho bisotado 4mm">
+                    Espelho bisotado - R$400,00/m²
+                </option>
+
+                <option value="450" data-nome="Espelho Orgânico 4mm">
+                    Espelho Orgânico - R$450,00/m²
+                </option>
+
+            </select>
+        </div>
+
+        <div class="linha-tripla">
+
+            <div class="campo">
+                <label for="quantidade">Qtd:</label>
+                <input type="number" id="quantidade"
+                       min="1" value="1" required>
+            </div>
+
+            <div class="campo">
+                <label for="largura">Largura (m):</label>
+                <input type="number" id="largura"
+                       step="0.01" min="0.10"
+                       placeholder="Ex: 1.50" required>
+            </div>
+
+            <div class="campo">
+                <label for="altura">Altura (m):</label>
+                <input type="number" id="altura"
+                       step="0.01" min="0.10"
+                       placeholder="Ex: 1.90" required>
+            </div>
+
+        </div>
+
+        <div class="linha-dupla">
+
+            <div class="campo">
+                <label for="cor-vidro">Cor do Vidro / Espelho:</label>
+
+                <select id="cor-vidro">
+                    <option value="Incolor" data-acrescimo="0">
+                        Incolor (Padrão)
+                    </option>
+
+                    <option value="Fume" data-acrescimo="0.15">
+                        Fumê (+15%)
+                    </option>
+
+                    <option value="Verde" data-acrescimo="0.15">
+                        Verde (+15%)
+                    </option>
+
+                    <option value="Prata" data-acrescimo="0">
+                        Espelho (Prata)
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="cor-aluminio">Cor do Alumínio / Ferragem:</label>
+
+                <select id="cor-aluminio">
+                    <option value="Branco">Branco</option>
+                    <option value="Preto">Preto</option>
+                    <option value="Fosco (Natural)">Fosco (Natural)</option>
+                    <option value="Bronze">Bronze</option>
+                    <option value="Sem aluminio (Só vidro / espelho)">
+                        Sem Alumínio (Só Vidro / Espelho)
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-adicionar">
+            + Adicionar Item à Lista
+        </button>
+
+    </form>
+
+    <!-- LISTA DE ITENS -->
+    <div id="area-lista" class="area-lista oculto">
+
+        <hr class="divisor">
+
+        <h2>3. Itens do Orçamento</h2>
+
+        <ul id="lista-itens" class="lista-itens"></ul>
+
+        <!-- RESUMO DOS VALORES -->
+        <div class="resumo-total">
+
+            <p class="valor-destaque">
+                Total à vista: R$
+                <span id="valor-total">0,00</span>
+            </p>
+
+            <!-- AVISO DE TRANSPASSE -->
+            <div id="aviso-transpasse" class="oculto">
+                <small>
+                    O valor estimado do box já considera
+                    o transpasse necessário.
+                </small>
+            </div>
+
+            <hr class="divisor">
+
+            <!-- PAGAMENTO NO CARTÃO -->
+            <h3>Pagamento no cartão</h3>
+
+            <p class="valor-destaque">
+                Total no cartão: R$
+                <span id="valor-cartao">0,00</span>
+            </p>
+
+            <div class="campo">
+                <label for="parcelas-cartao">
+                    Escolha a quantidade de parcelas:
+                </label>
+
+                <select id="parcelas-cartao">
+                    <option value="1">1 vez</option>
+                    <option value="2">2 vezes</option>
+                    <option value="3">3 vezes</option>
+                    <option value="4">4 vezes</option>
+                    <option value="5">5 vezes</option>
+                    <option value="6">6 vezes</option>
+                    <option value="7">7 vezes</option>
+                    <option value="8">8 vezes</option>
+                    <option value="9">9 vezes</option>
+                    <option value="10" selected>10 vezes</option>
+                </select>
+            </div>
+
+            <p>
+                Valor das parcelas:
+                <strong id="valor-parcelas">10x de R$ 0,00</strong>
+            </p>
+
+            <small>
+                *Valor aproximado sujeito à medição técnica no local.
+            </small>
+
+            <small>
+                *O valor no cartão poderá sofrer ajustes conforme
+                as condições da operadora.
+            </small>
+
+        </div>
+
+        <button id="btn-whatsapp" class="whatsapp">
+            Enviar Orçamento Completo no WhatsApp
+        </button>
+
+    </div>
+
+</section>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
